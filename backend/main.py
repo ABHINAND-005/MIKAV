@@ -24,3 +24,7 @@ def create_user(user: User):
         "message": "User received successfully",
         "user": user
     }
+
+@app.get("/api")
+def api_info():
+    return {"project": "MIKAV", "version": "1.0"}
