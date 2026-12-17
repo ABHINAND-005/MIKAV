@@ -1,11 +1,20 @@
 from enum import Enum
+from pathlib import Path
+import sys
 from typing import TypeVar
 from uuid import UUID, uuid4
 
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field, field_validator
 
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+
+from computer_vision.visual_api import router as visual_router
+
 app = FastAPI(title="MIKAV Backend")
+app.include_router(visual_router)
 T = TypeVar("T")
 
 
